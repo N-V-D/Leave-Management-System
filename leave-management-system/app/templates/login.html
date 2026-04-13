@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Leave Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card p-4 mb-4">
+      <div class="text-center mb-4">
+        <h1 class="display-6">Leave Management System</h1>
+        <p class="text-muted">Secure employee leave requests, admin approvals, and an easy dashboard for every user.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <h5 class="card-title">Employee Login</h5>
+              <p class="card-text">Access your leave dashboard and apply for paid time off.</p>
+              <a href="/login" class="btn btn-primary">Login</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <h5 class="card-title">New Employee</h5>
+              <p class="card-text">Create your employee account to submit leave requests.</p>
+              <a href="/register" class="btn btn-success">Register</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <h5 class="card-title">Admin Panel</h5>
+              <p class="card-text">Review leave requests, approve or reject them, and manage submissions.</p>
+              <a href="/admin_login" class="btn btn-outline-primary">Admin Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card p-4 shadow-sm">
+      <h4 class="mb-3">Features</h4>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">User registration and employee login</li>
+        <li class="list-group-item">Leave request validation, date checks, and overlapping detection</li>
+        <li class="list-group-item">Admin review flow with approval, rejection, and comments</li>
+        <li class="list-group-item">Dashboard summaries for pending, approved, and rejected leaves</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

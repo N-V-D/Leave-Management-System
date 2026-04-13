@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for Leave{% endblock %}
+
+{% block content %}
+<div class="card mx-auto" style="max-width:520px;">
+  <div class="card-body">
+    <h3 class="card-title text-center mb-4">Apply Leave</h3>
+    <form action="/apply_leave" method="post">
+      <div class="mb-3">
+        <label class="form-label">Employee Name</label>
+        <input type="text" name="name" value="{{ full_name }}" class="form-control" readonly>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Leave Type</label>
+        <select name="leave_type" class="form-select" required>
+          <option>Vacation</option>
+          <option>Sick</option>
+          <option>Work From Home</option>
+          <option>Personal</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Start Date</label>
+          <input id="start_date" type="date" name="start_date" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">End Date</label>
+          <input id="end_date" type="date" name="end_date" class="form-control" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Reason</label>
+        <textarea name="reason" class="form-control" rows="4" required></textarea>
+      </div>
+      <button class="btn btn-primary w-100">Submit Leave</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const startInput = document.getElementById('start_date');
+  const endInput = document.getElementById('end_date');
+  const today = new Date().toISOString().split('T')[0];
+
+  startInput.min = today;
+  endInput.min = today;
+
+  startInput.addEventListener('change', () => {
+    if (startInput.value) {
+      endInput.min = startInput.value;
+      if (endInput.value && endInput.value < startInput.value) {
+        endInput.value = startInput.value;
+      }
+    }
+  });
+</script>
+{% endblock %}

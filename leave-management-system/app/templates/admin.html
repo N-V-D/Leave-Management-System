@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="mb-4 d-flex flex-column flex-md-row justify-content-between gap-3">
+  <div>
+    <h2 class="mb-3">Admin Leave Approval Panel</h2>
+    <p class="text-muted">Review leave requests, add comments, and approve or reject submissions.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/logout" class="btn btn-secondary">Logout</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card p-3 shadow-sm text-center">
+      <h6>Pending</h6>
+      <p class="display-6 mb-0">{{ summary.pending }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 shadow-sm text-center">
+      <h6>Approved</h6>
+      <p class="display-6 mb-0">{{ summary.approved }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 shadow-sm text-center">
+      <h6>Rejected</h6>
+      <p class="display-6 mb-0">{{ summary.rejected }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 shadow-sm text-center">
+      <h6>Total Requests</h6>
+      <p class="display-6 mb-0">{{ summary.total }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form class="row g-3" action="/admin" method="get">
+      <div class="col-md-5">
+        <input type="text" name="search" class="form-control" placeholder="Search by employee, reason, or leave type" value="{{ search_query }}">
+      </div>
+      <div class="col-md-3">
+        <select name="status" class="form-select">
+          <option value="">All Statuses</option>
+          <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+          <option value="Approved" {% if status_filter == 'Approved' %}selected{% endif %}>Approved</option>
+          <option value="Rejected" {% if status_filter == 'Rejected' %}selected{% endif %}>Rejected</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100">Filter</button>
+      </div>
+      <div class="col-md-2">
+        <a href="/admin" class="btn btn-outline-secondary w-100">Reset</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    {% if leaves %}
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Employee</th>
+              <th>Type</th>
+              <th>Dates</th>
+              <th>Days</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Admin Comment</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for leave in leaves %}
+            <tr>
+              <td>{{ leave.employee_name }}<br><small class="text-muted">{{ leave.employee_username }}</small></td>
+              <td>{{ leave.leave_type }}</td>
+              <td>{{ leave.start_date }} - {{ leave.end_date }}</td>
+              <td>{{ leave.duration }}</td>
+              <td>{{ leave.reason }}</td>
+              <td>
+                {% if leave.status == 'Approved' %}
+                  <span class="badge bg-success">Approved</span>
+                {% elif leave.status == 'Rejected' %}
+                  <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+              </td>
+              <td>{{ leave.admin_comment or '—' }}</td>
+              <td style="min-width:250px;">
+                <form action="/review/{{ leave.id }}" method="post" class="d-flex gap-2 flex-column flex-sm-row">
+                  <input type="text" name="admin_comment" class="form-control form-control-sm" placeholder="Admin note">
+                  <button type="submit" name="action" value="approve" class="btn btn-success btn-sm">Approve</button>
+                  <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm">Reject</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info">No leave requests match your filter yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Leave Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-4 text-center">
+  <h2 class="mb-3">Welcome, {{ full_name }}</h2>
+  <a href="/apply" class="btn btn-primary me-2">Apply New Leave</a>
+  <a href="/logout" class="btn btn-secondary">Logout</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center p-3 shadow-sm">
+      <h5>Pending</h5>
+      <p class="display-6 mb-0">{{ summary.pending }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3 shadow-sm">
+      <h5>Approved</h5>
+      <p class="display-6 mb-0">{{ summary.approved }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3 shadow-sm">
+      <h5>Rejected</h5>
+      <p class="display-6 mb-0">{{ summary.rejected }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3 shadow-sm">
+      <h5>Total Requests</h5>
+      <p class="display-6 mb-0">{{ summary.total }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title mb-4">Your Leave Requests</h4>
+    {% if leaves %}
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Type</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Days</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for leave in leaves %}
+            <tr>
+              <td>{{ leave.leave_type }}</td>
+              <td>{{ leave.start_date }}</td>
+              <td>{{ leave.end_date }}</td>
+              <td>{{ leave.duration }}</td>
+              <td>{{ leave.reason }}</td>
+              <td>
+                {% if leave.status == 'Approved' %}
+                  <span class="badge bg-success">Approved</span>
+                {% elif leave.status == 'Rejected' %}
+                  <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+              </td>
+              <td>{{ leave.created_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info">No leave requests found yet. Submit your first application above.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

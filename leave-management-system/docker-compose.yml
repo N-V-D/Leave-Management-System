@@ -1,0 +1,9 @@
+version: '3'
+
+services:
+  leave-app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./leave.db:/app/leave.db
